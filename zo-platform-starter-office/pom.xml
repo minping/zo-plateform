@@ -17,4 +17,56 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
 
+    <dependencies>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-autoconfigure</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.alibaba</groupId>
+            <artifactId>easyexcel</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>com.aspose</groupId>
+            <artifactId>aspose-words</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>org.jxls</groupId>
+            <artifactId>jxls</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>org.jxls</groupId>
+            <artifactId>jxls-poi</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>org.jxls</groupId>
+            <artifactId>jxls-jexcel</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>com.zode</groupId>
+            <artifactId>zo-platform-starter-console</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.zode</groupId>
+            <artifactId>zo-platform-starter-log</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.zode</groupId>
+            <artifactId>zo-platform-starter-exception</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.zode</groupId>
+            <artifactId>zo-platform-sdk-common</artifactId>
+        </dependency>
+    </dependencies>
+
 </project>
