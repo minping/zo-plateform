@@ -11,6 +11,9 @@ import java.io.OutputStream;
 import java.net.URLEncoder;
 import java.util.Map;
 
+/**
+ * excel模版填充+导出
+ */
 public class JxlsExportUtil {
 
     public static void export(HttpServletResponse response, InputStream is, String fileName, Map<String, Object> map) {
