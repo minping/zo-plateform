@@ -20,7 +20,7 @@ import javax.servlet.http.HttpServletRequest;
  */
 @Slf4j
 @RestControllerAdvice
-public class GlobalExceptionHandler {
+public class ExceptionAdvice {
 
     /**
      * 1. 自定义业务异常处理
@@ -29,6 +29,7 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(ZoException.class)
     public Result handleBusinessException(ZoException e, HttpServletRequest request) {
         log.warn("业务异常 | 请求地址：{} | 错误信息：{}", request.getRequestURI(), e.getMessage());
+        log.error("异常信息: ",e);
         return Result.me().error().setState(e.getState()).setMessage(e.getMessage());
     }
 
@@ -41,6 +42,7 @@ public class GlobalExceptionHandler {
             MissingServletRequestParameterException e, HttpServletRequest request) {
         String msg = "缺少必填参数：" + e.getParameterName();
         log.warn("缺少必填参数 | 请求地址：{} | {}", request.getRequestURI(), msg);
+        log.error("异常信息: ",e);
         return Result.me().error().setMessage(msg);
     }
 
@@ -63,6 +65,7 @@ public class GlobalExceptionHandler {
     public Result handleMessageNotReadableException(
             HttpMessageNotReadableException e, HttpServletRequest request) {
         log.warn("请求体解析失败 | 请求地址：{} | 错误信息：{}", request.getRequestURI(), e.getMessage());
+        log.error("异常信息: ",e);
         return Result.me().error().setMessage("请求体格式错误，请检查JSON格式");
     }
 
@@ -74,6 +77,7 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(NoHandlerFoundException.class)
     public Result handleNoHandlerFoundException(NoHandlerFoundException e) {
         log.warn("请求资源不存在 | {} {}", e.getHttpMethod(), e.getRequestURL());
+        log.error("异常信息: ",e);
         return Result.me().error().setMessage("未找到页面或请求");
     }
 
@@ -85,6 +89,7 @@ public class GlobalExceptionHandler {
             HttpRequestMethodNotSupportedException e, HttpServletRequest request) {
         log.warn("请求方法不支持 | 请求地址：{} | 当前方法：{}",
                 request.getRequestURI(), e.getMethod());
+        log.error("异常信息: ",e);
         return Result.me().error().setMessage("不支持" + e.getMethod() + "请求方式");
     }
 
@@ -96,6 +101,7 @@ public class GlobalExceptionHandler {
             HttpMediaTypeNotSupportedException e, HttpServletRequest request) {
         log.warn("媒体类型不支持 | 请求地址：{} | 当前类型：{}",
                 request.getRequestURI(), e.getContentType());
+        log.error("异常信息: ",e);
         return Result.me().error().setMessage("媒体类型不支持");
     }
 
@@ -106,6 +112,7 @@ public class GlobalExceptionHandler {
     public Result handleMaxUploadSizeExceededException(
             MaxUploadSizeExceededException e, HttpServletRequest request) {
         log.warn("文件上传超限 | 请求地址：{}", request.getRequestURI());
+        log.error("异常信息: ",e);
         return Result.me().error().setMessage("文件上传超出大小限制");
     }
 
